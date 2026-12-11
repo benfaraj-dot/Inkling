@@ -530,15 +530,8 @@ async function danceReq(){
   if(!s.done&&Math.random()<odds){
     dSpam=0;GS.danceNahs=(GS.danceNahs||0)+1;
     busy=true;updBtns();setLook(false);
-    showNah();s.mistakes++;save();render();emote("wrong",1800);
+    showNah();save();emote("wrong",1800);
     await sleep(1700);
-    if(s.mistakes>=4){
-      const left=[0,1,2,3].filter(l=>!s.solved.includes(l));
-      note(MISS[3]);s.done=true;s.won=false;s.cheat=false;s.t1=Date.now();sel=[];save();emote("lose");
-      revealing=true;render();
-      for(const l of left){await sleep(650);s.solved.push(l);save();render(l);}
-      revealing=false;render();
-    }
     busy=false;updBtns();return;
   }
   dance(2);
