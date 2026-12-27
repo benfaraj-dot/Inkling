@@ -7,7 +7,10 @@
   python3 tools/blurbo.py render out.png [filter]   contact sheet of every figure
   python3 tools/blurbo.py smoke out.png     load the real index.html and show every figure in the game
   python3 tools/blurbo.py props out.png     sheet of every prop in the library (red dot = its 0,0 anchor)
-  python3 tools/blurbo.py puzzles [date]    validate puzzles.json (5 boards for the date, default today in New York)
+  python3 tools/blurbo.py puzzles [date]    validate puzzles.json (3 boards a day from 2026-12-28, 5 before; default today in New York)
+                                            and check every new group against EVERY board ever made (no repeated combos)
+  python3 tools/blurbo.py idea "Group name" WORD WORD "TWO WORDS" WORD    test one group idea against the whole history
+  python3 tools/blurbo.py catalog           list every category ever used, one board per line
 
 Outfits live in blurbo.json "outfits": {name: {"for", "replace": {partId: full <g id=partId> markup},
 "layer": {partId: markup drawn on top of that part}, "css": "rules"}}. Layered parts keep the
@@ -202,6 +205,60 @@ def smoke(png):
     print('game smoke test: %d figures, %d look broken %s -> %s' % (len(shots), len(bad), bad, png))
     return not bad
 
+# ---- uniqueness: a new group is compared with every group on every earlier board, not just recent ones ----
+STRICT_FROM = '2026-12-28'   # boards from this date on must pass the repeat check, and there are 3 a day
+WORD_GAP = 150               # a single word may come back only after this many boards (in a different kind of group)
+FILLER = set("""a an the of in on to for with that are is be and or by from at as it its their your you his her s t
+kind type sort word thing way famous classic common part style name character used use can new us some different one
+said called made make found about into then get have has general up out during""".split())
+SAME = {'abc': 'alphabetical', 'hidden': 'hide', 'hiding': 'hide', 'contain': 'hide', 'colour': 'color', 'shade': 'color',
+        'film': 'movie', 'breed': 'kind', 'variety': 'kind', 'stolen': 'steal', 'rhymes': 'rhyme', 'anagrams': 'anagram'}
+
+def core(name):
+    """The meaningful words of a group name: 'Kinds of cloud' and 'Cloud types' both become {cloud}."""
+    out = set()
+    for w in re.findall(r'[a-z]+', name.split(':')[0].lower().replace("'s", '')):
+        if len(w) > 3 and w.endswith('ies'): w = w[:-3] + 'y'
+        elif len(w) > 3 and w.endswith('s') and not w.endswith('ss'): w = w[:-1]
+        w = SAME.get(w, w)
+        if w not in FILLER: out.add(w)
+    return out
+
+def word_key(w):
+    w = w.replace(' ', '')
+    return w[:-1] if len(w) > 3 and w.endswith('S') and not w.endswith('SS') else w
+
+def repeats(n, name, words, earlier):
+    """earlier: list of (n, name, words). Returns (errors, look_at)."""
+    errs, look = [], []
+    mine = {word_key(w): w for w in words}; c = core(name)
+    for en, ename, ewords in earlier:
+        both = sorted(mine[k] for k in {word_key(w) for w in ewords} & set(mine))
+        where = '#%s "%s"' % (en, ename.split(':')[0])
+        if len(both) >= 2: errs.append('repeated combo: %s were already together in %s' % (', '.join(both), where))
+        elif both and n - en < WORD_GAP: errs.append('%s was used only %d boards ago in %s' % (both[0], n - en, where))
+        elif both: look.append('%s was also in %s: make sure it is a different idea' % (both[0], where))
+        ec = core(ename)
+        if c and ec:
+            if c == ec: errs.append('repeated category: same as %s' % where)
+            elif c < ec or ec < c or len(c & ec) / len(c | ec) >= .5: look.append('similar name to %s: make sure it is a different idea' % where)
+    return errs, look
+
+def per_day(d): return 3 if d >= STRICT_FROM else 5
+
+def all_groups(P): return [(e['n'], g[0], g[1]) for e in P for g in e['g']]
+
+def check_unique(P):
+    errs, look, seen = [], [], []
+    for e in P:
+        for name, words in e['g']:
+            if e.get('date', '') >= STRICT_FROM:
+                a, b = repeats(e['n'], name, words, seen)
+                errs += ['#%s "%s": %s' % (e['n'], name.split(':')[0], x) for x in a]
+                look += ['#%s "%s": %s' % (e['n'], name.split(':')[0], x) for x in b]
+            seen.append((e['n'], name, words))
+    return errs, look
+
 def check_puzzles(day=None):
     import datetime
     try:
@@ -233,10 +290,14 @@ def check_puzzles(day=None):
     if [e['date'] for e in dated] != sorted(e['date'] for e in dated): errs.append('dated entries are not in date order')
     from collections import Counter
     for dt, c in Counter(e['date'] for e in dated).items():
-        if c > 5: errs.append('%s has %d boards (max 5)' % (dt, c))
+        if c > per_day(dt): errs.append('%s has %d boards (max %d)' % (dt, c, per_day(dt)))
     today = [e for e in P if e.get('date') == day]
-    if len(today) != 5: errs.append('%s has %d boards, needs 5' % (day, len(today)))
-    return errs
+    if len(today) != per_day(day): errs.append('%s has %d boards, needs %d' % (day, len(today), per_day(day)))
+    e, look = check_unique(P)
+    fresh = {'#%s ' % x['n'] for x in today}
+    for x in look:
+        if x[:x.index(' ') + 1] in fresh: print('look at (not an error):', x)
+    return errs + e
 
 if __name__ == '__main__':
     a = sys.argv[1:] or ['status']
@@ -256,6 +317,14 @@ if __name__ == '__main__':
         e = check(b); print('\n'.join(e) if e else 'blurbo.json OK'); sys.exit(1 if e else 0)
     elif a[0] == 'render': render(b, a[1], a[2] if len(a) > 2 else None)
     elif a[0] == 'props': props_sheet(b, a[1])
+    elif a[0] == 'catalog':
+        for e in json.load(open(os.path.join(ROOT, 'puzzles.json'), encoding='utf-8')):
+            print(e['n'], e.get('date', ''), ' | '.join(g[0].split(':')[0] for g in e['g']))
+    elif a[0] == 'idea':
+        P = json.load(open(os.path.join(ROOT, 'puzzles.json'), encoding='utf-8'))
+        e, look = repeats(P[-1]['n'] + 1, a[1], [w.upper() for w in a[2:]], all_groups(P))
+        for x in look: print('look at:', x)
+        print('\n'.join('REPEAT: ' + x for x in e) if e else 'fresh idea'); sys.exit(1 if e else 0)
     elif a[0] == 'puzzles':
         e = check_puzzles(a[1] if len(a) > 1 else None); print('\n'.join(e) if e else 'puzzles.json OK'); sys.exit(1 if e else 0)
     elif a[0] == 'smoke': sys.exit(0 if smoke(a[1]) else 1)
