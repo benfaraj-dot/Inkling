@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Histology Tools</title>
+<meta name="description" content="Study histology from your slides: name tissues, tell look alikes apart, uncover labels and learn the stains.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,noimageindex">
+<meta name="theme-color" content="#ffffff" id="tc">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Histology">
+<meta property="og:title" content="Histology Tools">
+<meta property="og:description" content="Name tissues, tell look alikes apart, uncover labels and learn the stains.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="preload" href="fonts/lmroman10-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/lmroman17-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<link rel="modulepreload" href="js/data.js">
+<link rel="modulepreload" href="js/quiz.js">
+<link rel="modulepreload" href="js/motion.js">
+<link rel="modulepreload" href="js/viewer.js">
+<script>
+/* Set the theme before the first paint so the page never flashes the wrong color. */
+try { const t = JSON.parse(localStorage.getItem('histology-tools-v1'))?.opts?.theme; if (t) document.documentElement.dataset.theme = t; } catch {}
+</script>
+</head>
+<body>
+<a class="skip" href="#view">Skip to content</a>
+<header class="bar" id="bar"></header>
+<main id="view" tabindex="-1"><noscript><p>This site needs JavaScript to run.</p></noscript></main>
+
+<dialog class="pop" id="opts" aria-labelledby="opts-h"><div class="pop-in" id="opts-in"></div></dialog>
+
+<dialog class="pop find" id="find" aria-label="Search"><div class="pop-in">
+  <div class="find-top"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input id="find-q" type="search" placeholder="Search a tissue, organ or stain" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" aria-label="Search"><button class="icon" data-act="close" aria-label="Close search"><svg class="ic"><use href="#i-x"/></svg></button></div>
+  <div id="find-r" class="find-r"></div></div></dialog>
+
+<dialog class="viewer" id="viewer" aria-label="Enlarged slide"><div class="v-stage"></div><button class="icon v-close" aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button><p class="v-tip"></p></dialog>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M14.5 5 8 12l6.500 7"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M9.500 5 16 12l-6.500 7"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6"/><path d="m15 15 5 5"/></symbol>
+  <symbol id="i-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.500"/><path d="M12 4.500a7.500 7.500 0 0 1 0 15z" fill="currentColor"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.700"/><circle cx="8" cy="17" r="2.700"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24"><path d="m5 12.500 4.700 4.700L19 7.500" pathLength="1"/></symbol>
+  <symbol id="i-no" viewBox="0 0 24 24"><path d="m7 7 10 10M17 7 7 17" pathLength="1"/></symbol>
+</svg>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
