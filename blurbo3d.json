@@ -1,0 +1,538 @@
+{
+ "version": 1,
+ "about": "Poses written for the 3D rig in blurbo3d.js. Angles are radians [pitch, yaw, roll]. Hand targets (L is his right hand, on the left of the screen) are [x, y, z] from the hips: shoulders at x -32 and 32, y 64; z comes toward the player. via bends the hose arm. aim is the way the fingers point. cam is [turn, height, distance]; a short distance makes near things huge. face uses the same head coordinates as blurbo.json.",
+ "poses": {
+  "puddle-peek": {
+   "name": "Puddle peek",
+   "added": "2026-12-29",
+   "body": {
+    "y": -112,
+    "rx": 0.04
+   },
+   "head": [-0.05, -0.14, 0.05],
+   "L": {
+    "to": [-50, 35, 46],
+    "via": [-62, 74, 34],
+    "hand": "open",
+    "aim": [-0.3, 0.1, 1]
+   },
+   "R": {
+    "to": [52, 35, 44],
+    "via": [64, 74, 32],
+    "hand": "open",
+    "aim": [0.3, 0.1, 1]
+   },
+   "face": "<use href=\"#ey\"></use><circle cx=\"91\" cy=\"121\" r=\"6\" fill=\"#141310\"></circle><circle cx=\"93\" cy=\"118.5\" r=\"1.9\" fill=\"#fefdf9\"></circle><circle cx=\"121\" cy=\"121\" r=\"6\" fill=\"#141310\"></circle><circle cx=\"123\" cy=\"118.5\" r=\"1.9\" fill=\"#fefdf9\"></circle><path d=\"M72 98 C78 92 90 92 95 97 M105 97 C110 92 122 92 128 98\" fill=\"none\" stroke=\"#fefdf9\" stroke-width=\"3.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><use href=\"#gr\"></use>",
+   "motion": "none",
+   "cam": [0.2, 0.12, 700]
+  },
+  "screen-grab": {
+   "name": "Reach through the screen",
+   "added": "2026-12-29",
+   "body": {
+    "rz": -0.02
+   },
+   "torso": [0.34, -0.1, 0.03],
+   "hips": [0, -5, -4],
+   "head": [-0.3, 0.06, -0.08],
+   "L": {
+    "to": [-62, 34, 26],
+    "via": [-66, 60, -8],
+    "hand": "open",
+    "aim": [-0.7, 0.1, 0.5]
+   },
+   "R": {
+    "to": [74, 132, 236],
+    "via": [84, 48, 110],
+    "hand": "open",
+    "aim": [0.1, 0.95, -0.2]
+   },
+   "face": "<use href=\"#ey\"></use><circle cx=\"89\" cy=\"125\" r=\"6\" fill=\"#141310\"></circle><circle cx=\"91\" cy=\"122.5\" r=\"1.9\" fill=\"#fefdf9\"></circle><circle cx=\"119\" cy=\"125\" r=\"6\" fill=\"#141310\"></circle><circle cx=\"121\" cy=\"122.5\" r=\"1.9\" fill=\"#fefdf9\"></circle><path d=\"M73 99 L96 108 M127 99 L104 108\" fill=\"none\" stroke=\"#fefdf9\" stroke-width=\"4.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><use href=\"#gb\"></use>",
+   "motion": "none",
+   "cam": [0.16, 0.04, 430]
+  },
+  "glass-press": {
+   "name": "Stuck behind the glass",
+   "added": "2026-12-29",
+   "torso": [0.2, 0, 0],
+   "head": [-0.12, -0.12, 0.1],
+   "hips": [0, -3, 0],
+   "L": {
+    "to": [-62, 92, 58],
+    "via": [-74, 52, 34],
+    "hand": "open",
+    "aim": [-0.15, 1, 0.04]
+   },
+   "R": {
+    "to": [48, 92, 60],
+    "via": [72, 60, 34],
+    "hand": "open",
+    "aim": [0.2, 1, 0.04]
+   },
+   "face": "<use href=\"#ey\"></use><circle cx=\"82\" cy=\"121\" r=\"6.6\" fill=\"#141310\"></circle><circle cx=\"84\" cy=\"118.5\" r=\"1.9\" fill=\"#fefdf9\"></circle><circle cx=\"112\" cy=\"121\" r=\"6.6\" fill=\"#141310\"></circle><circle cx=\"114\" cy=\"118.5\" r=\"1.9\" fill=\"#fefdf9\"></circle><path d=\"M72 98 C78 92 90 92 95 97 M105 97 C110 92 122 92 128 98\" fill=\"none\" stroke=\"#fefdf9\" stroke-width=\"3.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><ellipse cx=\"100\" cy=\"167\" rx=\"9\" ry=\"11\" fill=\"#fefdf9\"></ellipse><ellipse cx=\"100\" cy=\"170\" rx=\"5.6\" ry=\"6\" fill=\"#c3311f\"></ellipse>",
+   "extras": [
+    {
+     "glass": [150, 190],
+     "at": [0, 158, 94]
+    }
+   ],
+   "motion": "none",
+   "cam": [-0.45, 0.08, 800]
+  },
+  "menace": {
+   "name": "Menacing twist",
+   "added": "2026-12-29",
+   "body": {
+    "ry": 0.12
+   },
+   "torso": [-0.1, 0.62, -0.12],
+   "hips": [9, -3, 0],
+   "feet": [
+    [-22, 0, -6],
+    [17, 0, 10]
+   ],
+   "head": [0.06, -0.72, 0.2],
+   "L": {
+    "to": [-20, 116, 60],
+    "via": [-74, 62, 50],
+    "hand": "open",
+    "aim": [0.42, 0.9, 0.06]
+   },
+   "R": {
+    "to": [70, 26, -34],
+    "via": [66, 72, -34],
+    "hand": "open",
+    "aim": [0.6, -0.75, -0.1]
+   },
+   "face": "<use href=\"#ey\"></use><circle cx=\"90\" cy=\"124\" r=\"5\" fill=\"#141310\"></circle><circle cx=\"92\" cy=\"121.5\" r=\"1.9\" fill=\"#fefdf9\"></circle><circle cx=\"120\" cy=\"124\" r=\"5\" fill=\"#141310\"></circle><circle cx=\"122\" cy=\"121.5\" r=\"1.9\" fill=\"#fefdf9\"></circle><path d=\"M73 99 L96 108 M127 99 L104 108\" fill=\"none\" stroke=\"#fefdf9\" stroke-width=\"4.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><path d=\"M84 164 C94 168 106 167 117 160\" fill=\"none\" stroke=\"#fefdf9\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path>",
+   "extras": [
+    {
+     "svg": "<text x=\"20\" y=\"34\" font-family=\"'Hiragino Sans','Noto Sans CJK JP','Noto Sans JP','Yu Gothic',Meiryo,sans-serif\" font-weight=\"900\" font-size=\"34\" text-anchor=\"middle\" fill=\"#e0a526\" stroke=\"#141310\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\">ゴ</text>",
+     "box": [-6, -4, 52, 52],
+     "at": [-101, 239.3, 26],
+     "s": 1.15,
+     "rot": [0, 0.064, 0.16],
+     "thick": 3.4
+    },
+    {
+     "svg": "<text x=\"20\" y=\"34\" font-family=\"'Hiragino Sans','Noto Sans CJK JP','Noto Sans JP','Yu Gothic',Meiryo,sans-serif\" font-weight=\"900\" font-size=\"34\" text-anchor=\"middle\" fill=\"#e0a526\" stroke=\"#141310\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\">ゴ</text>",
+     "box": [-6, -4, 52, 52],
+     "at": [61, 209.7, -44],
+     "s": 1.35,
+     "rot": [0, -0.05600000000000001, -0.14],
+     "thick": 3.4
+    },
+    {
+     "svg": "<text x=\"20\" y=\"34\" font-family=\"'Hiragino Sans','Noto Sans CJK JP','Noto Sans JP','Yu Gothic',Meiryo,sans-serif\" font-weight=\"900\" font-size=\"34\" text-anchor=\"middle\" fill=\"#e0a526\" stroke=\"#141310\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\">ゴ</text>",
+     "box": [-6, -4, 52, 52],
+     "at": [-109, 138.9, -30],
+     "s": 0.95,
+     "rot": [0, 0.04000000000000001, 0.1],
+     "thick": 3.4
+    },
+    {
+     "svg": "<text x=\"20\" y=\"34\" font-family=\"'Hiragino Sans','Noto Sans CJK JP','Noto Sans JP','Yu Gothic',Meiryo,sans-serif\" font-weight=\"900\" font-size=\"34\" text-anchor=\"middle\" fill=\"#e0a526\" stroke=\"#141310\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\">ゴ</text>",
+     "box": [-6, -4, 52, 52],
+     "at": [76, 105.6, 46],
+     "s": 0.8,
+     "rot": [0, -0.08000000000000002, -0.2],
+     "thick": 3.4
+    }
+   ],
+   "motion": "none",
+   "cam": [-0.1, -0.01, 700]
+  },
+  "over-shoulder": {
+   "name": "Over the shoulder",
+   "added": "2026-12-29",
+   "body": {
+    "ry": 2.62
+   },
+   "torso": [0, 0.1, 0],
+   "head": [0, -2.18, -0.08],
+   "L": {
+    "to": [-54, 14, 8],
+    "via": [-78, 44, -8],
+    "hand": "fist"
+   },
+   "R": {
+    "to": [72, 108, 6],
+    "via": [76, 56, -6],
+    "hand": "point",
+    "aim": [0.12, 1, 0]
+   },
+   "face": "<ellipse cx=\"85\" cy=\"122\" rx=\"12\" ry=\"16\" fill=\"#fefdf9\"></ellipse><circle cx=\"88\" cy=\"123\" r=\"6\" fill=\"#141310\"></circle><circle cx=\"90\" cy=\"120.5\" r=\"1.9\" fill=\"#fefdf9\"></circle><path d=\"M103 124 C107 115 123 115 127 124\" fill=\"none\" stroke=\"#fefdf9\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><path d=\"M73 104 C79 100 89 100 95 103 M105 103 C111 100 121 100 127 104\" fill=\"none\" stroke=\"#fefdf9\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><use href=\"#gr\"></use>",
+   "motion": "none",
+   "cam": [0.1, 0.06, 900]
+  },
+  "ink-kick": {
+   "name": "Ink kick",
+   "added": "2026-12-29",
+   "torso": [-0.2, -0.24, 0.16],
+   "hips": [-9, 0, -4],
+   "feet": [
+    [-14, 0, 0],
+    [78, 104, 44]
+   ],
+   "head": [0.12, 0.2, -0.12],
+   "L": {
+    "to": [-82, 88, 8],
+    "via": [-62, 48, 18],
+    "hand": "fist"
+   },
+   "R": {
+    "to": [66, 74, -46],
+    "via": [66, 40, -16],
+    "hand": "fist"
+   },
+   "face": "<use href=\"#ey\"></use><circle cx=\"89\" cy=\"126\" r=\"6\" fill=\"#141310\"></circle><circle cx=\"91\" cy=\"123.5\" r=\"1.9\" fill=\"#fefdf9\"></circle><circle cx=\"119\" cy=\"126\" r=\"6\" fill=\"#141310\"></circle><circle cx=\"121\" cy=\"123.5\" r=\"1.9\" fill=\"#fefdf9\"></circle><path d=\"M73 99 L96 108 M127 99 L104 108\" fill=\"none\" stroke=\"#fefdf9\" stroke-width=\"4.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><use href=\"#gb\"></use>",
+   "motion": "none",
+   "cam": [0.36, 0.06, 800]
+  },
+  "stage-bow": {
+   "name": "Stage bow",
+   "added": "2026-12-29",
+   "torso": [0.98, 0.16, 0],
+   "hips": [0, 0, -12],
+   "head": [-0.38, 0.1, 0.06],
+   "L": {
+    "to": [6, 24, 40],
+    "via": [-62, 34, 40],
+    "hand": "fist"
+   },
+   "R": {
+    "to": [86, 62, -22],
+    "via": [58, 40, -26],
+    "hand": "open",
+    "aim": [0.9, 0.4, -0.2]
+   },
+   "face": "<path d=\"M73 124 C77 114 93 114 97 124 M103 124 C107 114 123 114 127 124\" fill=\"none\" stroke=\"#fefdf9\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><use href=\"#gr\"></use>",
+   "motion": "none",
+   "cam": [-0.62, 0.09, 900]
+  },
+  "apple-orbit": {
+   "name": "Apple orbit",
+   "added": "2026-12-29",
+   "torso": [-0.06, 0, 0],
+   "head": [-0.12, 0, 0.08],
+   "L": {
+    "to": [-72, 82, 24],
+    "via": [-70, 42, 18],
+    "hand": "open",
+    "aim": [-0.3, 1, 0.1]
+   },
+   "R": {
+    "to": [72, 82, 24],
+    "via": [70, 42, 18],
+    "hand": "open",
+    "aim": [0.3, 1, 0.1]
+   },
+   "face": "<use href=\"#ey\"></use><circle cx=\"85\" cy=\"117\" r=\"6\" fill=\"#141310\"></circle><circle cx=\"87\" cy=\"114.5\" r=\"1.9\" fill=\"#fefdf9\"></circle><circle cx=\"115\" cy=\"117\" r=\"6\" fill=\"#141310\"></circle><circle cx=\"117\" cy=\"114.5\" r=\"1.9\" fill=\"#fefdf9\"></circle><path d=\"M72 98 C78 92 90 92 95 97 M105 97 C110 92 122 92 128 98\" fill=\"none\" stroke=\"#fefdf9\" stroke-width=\"3.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><use href=\"#gb\"></use>",
+   "extras": [
+    {
+     "svg": "<use href=\"#p-apple\"></use>",
+     "box": [-18, -24, 36, 42],
+     "at": [0, 0, 0],
+     "thick": 13,
+     "ring": [78, 150, 0, 1.5],
+     "s": 1.05
+    },
+    {
+     "svg": "<use href=\"#p-apple\"></use>",
+     "box": [-18, -24, 36, 42],
+     "at": [0, 0, 0],
+     "thick": 13,
+     "ring": [78, 150, 1.5707963267948966, 1.5],
+     "s": 1.05
+    },
+    {
+     "svg": "<use href=\"#p-apple\"></use>",
+     "box": [-18, -24, 36, 42],
+     "at": [0, 0, 0],
+     "thick": 13,
+     "ring": [78, 150, 3.141592653589793, 1.5],
+     "s": 1.05
+    },
+    {
+     "svg": "<use href=\"#p-apple\"></use>",
+     "box": [-18, -24, 36, 42],
+     "at": [0, 0, 0],
+     "thick": 13,
+     "ring": [78, 150, 4.71238898038469, 1.5],
+     "s": 1.05
+    }
+   ],
+   "motion": "bob",
+   "cam": [0.16, 0.13, 800]
+  },
+  "groove-left": {
+   "name": "Groove left",
+   "added": "2026-12-29",
+   "motion": "bob",
+   "body": {
+    "ry": -0.35
+   },
+   "torso": [-0.04, -0.2, 0.14],
+   "hips": [8, 0, 0],
+   "head": [0.04, 0.25, -0.16],
+   "L": {
+    "to": [-74, 96, 20],
+    "via": [-74, 50, 10],
+    "hand": "point",
+    "aim": [-0.2, 1, 0]
+   },
+   "R": {
+    "to": [50, 8, 14],
+    "via": [66, 38, -8],
+    "hand": "fist"
+   },
+   "face": "<ellipse cx=\"85\" cy=\"122\" rx=\"12\" ry=\"16\" fill=\"#fefdf9\"></ellipse><circle cx=\"88\" cy=\"123\" r=\"6\" fill=\"#141310\"></circle><circle cx=\"90\" cy=\"120.5\" r=\"1.9\" fill=\"#fefdf9\"></circle><path d=\"M103 124 C107 115 123 115 127 124\" fill=\"none\" stroke=\"#fefdf9\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><path d=\"M73 104 C79 100 89 100 95 103 M105 103 C111 100 121 100 127 104\" fill=\"none\" stroke=\"#fefdf9\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><use href=\"#gr\"></use>",
+   "cam": [0.2, 0.07, 850]
+  },
+  "groove-right": {
+   "name": "Groove right",
+   "added": "2026-12-29",
+   "motion": "bob",
+   "body": {
+    "ry": 0.35
+   },
+   "torso": [-0.04, 0.2, -0.14],
+   "hips": [-8, 0, 0],
+   "head": [0.04, -0.25, 0.16],
+   "L": {
+    "to": [-50, 8, 14],
+    "via": [-66, 38, -8],
+    "hand": "fist"
+   },
+   "R": {
+    "to": [74, 96, 20],
+    "via": [74, 50, 10],
+    "hand": "point",
+    "aim": [0.2, 1, 0]
+   },
+   "face": "<use href=\"#ey\"></use><circle cx=\"85\" cy=\"117\" r=\"6\" fill=\"#141310\"></circle><circle cx=\"87\" cy=\"114.5\" r=\"1.9\" fill=\"#fefdf9\"></circle><circle cx=\"115\" cy=\"117\" r=\"6\" fill=\"#141310\"></circle><circle cx=\"117\" cy=\"114.5\" r=\"1.9\" fill=\"#fefdf9\"></circle><path d=\"M72 98 C78 92 90 92 95 97 M105 97 C110 92 122 92 128 98\" fill=\"none\" stroke=\"#fefdf9\" stroke-width=\"3.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><use href=\"#gb\"></use>",
+   "cam": [0.2, 0.07, 850]
+  },
+  "spin-1": {
+   "name": "Spin 1",
+   "added": "2026-12-29",
+   "motion": "none",
+   "body": {
+    "ry": 2.094,
+    "sx": 0.96,
+    "sy": 1.04
+   },
+   "torso": [0, 0.3, 0.05],
+   "head": [-0.05, 0.35, -0.05],
+   "L": {
+    "to": [-88, 66, -14],
+    "via": [-60, 60, -10],
+    "hand": "open",
+    "aim": [-1, 0.1, 0]
+   },
+   "R": {
+    "to": [88, 72, 14],
+    "via": [60, 64, 10],
+    "hand": "open",
+    "aim": [1, 0.1, 0]
+   },
+   "face": "<path d=\"M73 124 C77 114 93 114 97 124 M103 124 C107 114 123 114 127 124\" fill=\"none\" stroke=\"#fefdf9\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><use href=\"#gr\"></use>",
+   "cam": [0.2, 0.1, 850]
+  },
+  "spin-2": {
+   "name": "Spin 2",
+   "added": "2026-12-29",
+   "motion": "none",
+   "body": {
+    "ry": 4.189,
+    "sx": 0.96,
+    "sy": 1.04
+   },
+   "torso": [0, 0.3, 0.05],
+   "head": [-0.05, 0.35, -0.05],
+   "L": {
+    "to": [-88, 66, -14],
+    "via": [-60, 60, -10],
+    "hand": "open",
+    "aim": [-1, 0.1, 0]
+   },
+   "R": {
+    "to": [88, 72, 14],
+    "via": [60, 64, 10],
+    "hand": "open",
+    "aim": [1, 0.1, 0]
+   },
+   "face": "<path d=\"M73 124 C77 114 93 114 97 124 M103 124 C107 114 123 114 127 124\" fill=\"none\" stroke=\"#fefdf9\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><use href=\"#gr\"></use>",
+   "cam": [0.2, 0.1, 850]
+  },
+  "spin-3": {
+   "name": "Spin 3",
+   "added": "2026-12-29",
+   "motion": "none",
+   "body": {
+    "ry": 6.283,
+    "sx": 0.96,
+    "sy": 1.04
+   },
+   "torso": [0, 0.3, 0.05],
+   "head": [-0.05, 0.35, -0.05],
+   "L": {
+    "to": [-88, 66, -14],
+    "via": [-60, 60, -10],
+    "hand": "open",
+    "aim": [-1, 0.1, 0]
+   },
+   "R": {
+    "to": [88, 72, 14],
+    "via": [60, 64, 10],
+    "hand": "open",
+    "aim": [1, 0.1, 0]
+   },
+   "face": "<path d=\"M73 124 C77 114 93 114 97 124 M103 124 C107 114 123 114 127 124\" fill=\"none\" stroke=\"#fefdf9\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><use href=\"#gr\"></use>",
+   "cam": [0.2, 0.1, 850]
+  },
+  "ta-da": {
+   "name": "Ta da",
+   "added": "2026-12-29",
+   "motion": "pulse",
+   "torso": [-0.12, 0.1, 0],
+   "head": [-0.1, 0, 0.1],
+   "L": {
+    "to": [-80, 100, 34],
+    "via": [-78, 44, 24],
+    "hand": "open",
+    "aim": [-0.5, 1, 0.1]
+   },
+   "R": {
+    "to": [80, 100, 34],
+    "via": [78, 44, 24],
+    "hand": "open",
+    "aim": [0.5, 1, 0.1]
+   },
+   "face": "<use href=\"#ey\"></use><circle cx=\"89\" cy=\"125\" r=\"6\" fill=\"#141310\"></circle><circle cx=\"91\" cy=\"122.5\" r=\"1.9\" fill=\"#fefdf9\"></circle><circle cx=\"119\" cy=\"125\" r=\"6\" fill=\"#141310\"></circle><circle cx=\"121\" cy=\"122.5\" r=\"1.9\" fill=\"#fefdf9\"></circle><use href=\"#gb\"></use>",
+   "extras": [
+    {
+     "svg": "<use href=\"#gs\" fill=\"#e0a526\"></use>",
+     "box": [-9, -9, 18, 18],
+     "at": [-70, 236, -20],
+     "s": 1.53,
+     "rot": [0, 0, 0.2],
+     "thick": 3
+    },
+    {
+     "svg": "<use href=\"#gs\" fill=\"#e0a526\"></use>",
+     "box": [-9, -9, 18, 18],
+     "at": [74, 226, 30],
+     "s": 1.19,
+     "rot": [0, 0.4, 0.2],
+     "thick": 3
+    },
+    {
+     "svg": "<use href=\"#gs\" fill=\"#e0a526\"></use>",
+     "box": [-9, -9, 18, 18],
+     "at": [-96, 190, -20],
+     "s": 1.02,
+     "rot": [0, 0.8, 0.2],
+     "thick": 3
+    },
+    {
+     "svg": "<use href=\"#gs\" fill=\"#e0a526\"></use>",
+     "box": [-9, -9, 18, 18],
+     "at": [98, 184, 30],
+     "s": 1.4449999999999998,
+     "rot": [0, 1.2000000000000002, 0.2],
+     "thick": 3
+    }
+   ],
+   "cam": [0.2, 0.05, 650]
+  }
+ },
+ "emotes": {
+  "idle": [
+   "puddle-peek",
+   "over-shoulder"
+  ],
+  "pick4": [
+   "menace"
+  ],
+  "correct": [
+   "ink-kick",
+   "apple-orbit"
+  ],
+  "oneaway": [
+   "screen-grab"
+  ],
+  "look": [
+   "glass-press"
+  ],
+  "escape": [
+   "screen-grab",
+   "puddle-peek",
+   "glass-press"
+  ]
+ },
+ "dances": [
+  {
+   "id": "full-turn",
+   "name": "The Full Turn",
+   "added": "2026-12-29",
+   "steps": [
+    {
+     "pose": "groove-left",
+     "ms": 520
+    },
+    {
+     "pose": "groove-right",
+     "ms": 520
+    },
+    {
+     "pose": "groove-left",
+     "ms": 520
+    },
+    {
+     "pose": "spin-1",
+     "ms": 260
+    },
+    {
+     "pose": "spin-2",
+     "ms": 260
+    },
+    {
+     "pose": "spin-3",
+     "ms": 300
+    },
+    {
+     "pose": "ta-da",
+     "ms": 900
+    }
+   ]
+  },
+  {
+   "id": "curtain-call",
+   "name": "Curtain Call",
+   "added": "2026-12-29",
+   "steps": [
+    {
+     "pose": "apple-orbit",
+     "ms": 2600
+    },
+    {
+     "pose": "menace",
+     "ms": 1100
+    },
+    {
+     "pose": "ink-kick",
+     "ms": 900
+    },
+    {
+     "pose": "over-shoulder",
+     "ms": 1200
+    },
+    {
+     "pose": "stage-bow",
+     "ms": 1500
+    }
+   ]
+  }
+ ]
+}

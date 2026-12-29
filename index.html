@@ -181,6 +181,7 @@ footer{margin-top:auto;text-align:center;color:var(--soft);font-size:14px}
 .stage{position:relative;height:128px;margin:-4px 0 -6px}
 .stage::after{content:"";position:absolute;left:0;right:0;top:115px;height:2.5px;border-radius:2px;background:var(--ink)}
 #bl{position:absolute;right:2px;top:0;width:76px;height:128px;overflow:visible;z-index:1;--glow:light-dark(transparent,rgba(248,244,234,.24));background:radial-gradient(ellipse 62% 48% at 50% 52%,var(--glow),transparent 72%)}
+#bl3{position:absolute;right:-14px;top:-34px;width:300px;height:190px;pointer-events:none;z-index:1}.stage.off #bl3{display:none}
 #blmv{transform-box:view-box;transform-origin:100px 284px}
 .gun{position:absolute;left:0;top:66px;min-width:44px;height:44px;display:inline-flex;align-items:center;gap:6px;padding:0 4px;border:0;border-radius:10px;background:none;color:var(--ink);font:700 22px/1 Caveat,cursive;cursor:pointer;z-index:2}
 .gun:hover{background:color-mix(in srgb,var(--ink) 7%,transparent)}
@@ -219,7 +220,7 @@ footer{margin-top:auto;text-align:center;color:var(--soft);font-size:14px}
     <button class="nb" id="nextp" aria-label="Next page">&rsaquo;</button>
   </nav>
 </header>
-<div class="stage" id="stage"><button class="dbtn" id="dbtn" aria-label="Make Blurbo dance"><svg viewBox="0 0 40 24" aria-hidden="true"><path d="M4 17 C2 13 6 8 14 6 L30 3 C36 2 39 5 37 9 C35 13 30 15 24 17 L10 20 C7 21 5 19 4 17 Z" fill="#e0a526" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path><path d="M12 9.5 l3 6 M19 7.5 l3 6 M26 6 l3 5.5" fill="none" stroke="#8a5f0c" stroke-width="2" stroke-linecap="round"></path></svg></button><button class="gun" id="gun" aria-label="Remove Blurbo"><svg class="gi" viewBox="0 0 42 30" aria-hidden="true"><path d="M6 9 h27 a3 3 0 0 1 3 3 v2 a3 3 0 0 1 -3 3 h-14 l-4 10 h-7 l3 -10 h-5 a2 2 0 0 1 -2 -2 v-4 a2 2 0 0 1 2 -2 z" fill="var(--card)" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"></path><path d="M19 17 c0 4 3 5 6 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path><rect x="36" y="10.5" width="5" height="5" rx="1.5" fill="#e0a526" stroke="currentColor" stroke-width="1.6"></rect></svg><svg class="ti" viewBox="0 0 34 38" aria-hidden="true"><path d="M2 36 h30" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"></path><path d="M6 35 V14 a11 11 0 0 1 22 0 V35 z" fill="var(--card)" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"></path><path d="M17 9 c3 4 5 7 5 10 a5 5 0 0 1 -10 0 c0 -3 2 -6 5 -10 z" fill="currentColor"></path><path d="M11 27 h12 M13 31 h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity=".55"></path><path d="M3 36 l1.5 -4 l1.5 4 M28 36 l1.5 -4 l1.5 4" fill="none" stroke="#5aa05e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button><button class="coin" id="hintbtn" aria-disabled="true" aria-label="Hint coin flip, crosses out half the options when you are one away"><svg viewBox="-12 -12 24 24" aria-hidden="true"><circle r="9" fill="none" stroke="#9a6e10" stroke-width="1.4"></circle><path d="M0 -7 L2 -2.2 L6.7 -2.2 L2.9 0.9 L4.3 5.7 L0 2.8 L-4.3 5.7 L-2.9 0.9 L-6.7 -2.2 L-2 -2.2 Z" fill="#8a5f0c"></path></svg></button><svg id="bl" viewBox="0 -24 200 340" aria-hidden="true"><defs id="bldefs"></defs><g id="blmv" class="m-none"><g id="blfig"></g></g></svg><p class="bub" id="bub" hidden role="status" aria-live="polite"><span id="bubT"></span><small>tap to close</small></p></div>
+<div class="stage" id="stage"><button class="dbtn" id="dbtn" aria-label="Make Blurbo dance"><svg viewBox="0 0 40 24" aria-hidden="true"><path d="M4 17 C2 13 6 8 14 6 L30 3 C36 2 39 5 37 9 C35 13 30 15 24 17 L10 20 C7 21 5 19 4 17 Z" fill="#e0a526" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path><path d="M12 9.5 l3 6 M19 7.5 l3 6 M26 6 l3 5.5" fill="none" stroke="#8a5f0c" stroke-width="2" stroke-linecap="round"></path></svg></button><button class="gun" id="gun" aria-label="Remove Blurbo"><svg class="gi" viewBox="0 0 42 30" aria-hidden="true"><path d="M6 9 h27 a3 3 0 0 1 3 3 v2 a3 3 0 0 1 -3 3 h-14 l-4 10 h-7 l3 -10 h-5 a2 2 0 0 1 -2 -2 v-4 a2 2 0 0 1 2 -2 z" fill="var(--card)" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"></path><path d="M19 17 c0 4 3 5 6 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path><rect x="36" y="10.5" width="5" height="5" rx="1.5" fill="#e0a526" stroke="currentColor" stroke-width="1.6"></rect></svg><svg class="ti" viewBox="0 0 34 38" aria-hidden="true"><path d="M2 36 h30" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"></path><path d="M6 35 V14 a11 11 0 0 1 22 0 V35 z" fill="var(--card)" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"></path><path d="M17 9 c3 4 5 7 5 10 a5 5 0 0 1 -10 0 c0 -3 2 -6 5 -10 z" fill="currentColor"></path><path d="M11 27 h12 M13 31 h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity=".55"></path><path d="M3 36 l1.5 -4 l1.5 4 M28 36 l1.5 -4 l1.5 4" fill="none" stroke="#5aa05e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button><button class="coin" id="hintbtn" aria-disabled="true" aria-label="Hint coin flip, crosses out half the options when you are one away"><svg viewBox="-12 -12 24 24" aria-hidden="true"><circle r="9" fill="none" stroke="#9a6e10" stroke-width="1.4"></circle><path d="M0 -7 L2 -2.2 L6.7 -2.2 L2.9 0.9 L4.3 5.7 L0 2.8 L-4.3 5.7 L-2.9 0.9 L-6.7 -2.2 L-2 -2.2 Z" fill="#8a5f0c"></path></svg></button><svg id="bl" viewBox="0 -24 200 340" aria-hidden="true"><defs id="bldefs"></defs><g id="blmv" class="m-none"><g id="blfig"></g></g></svg><canvas id="bl3" hidden aria-hidden="true"></canvas><p class="bub" id="bub" hidden role="status" aria-live="polite"><span id="bubT"></span><small>tap to close</small></p></div>
 <p class="sub" id="sub">Make four groups of four.</p>
 
 <div class="board">
@@ -424,7 +425,31 @@ function pickV(list,key){
 }
 function wLine(g){const L=BL&&Array.isArray(BL.cheatLines)?BL.cheatLines:[],t=g.querySelector("text");if(!L.length||!t)return;const on=[...document.querySelectorAll("#blfig .w1 text,#blfig .w2 text,#blfig .w3 text")].map(x=>x.textContent),c=L.filter(x=>!on.includes(x));t.textContent=(c.length?c:L)[Math.floor(Math.random()*(c.length||L.length))];}
 function wLines(){document.querySelectorAll("#blfig .w1,#blfig .w2,#blfig .w3").forEach(wLine);}
-function blShow(svg,motion,calm){
+let blNow=null;
+const in3d=()=>!!(window.B3&&B3.on);
+// The 3D Blurbo (blurbo3d.js, poses in blurbo3d.json) loads after the board. Add ?2d to the address to keep the drawing.
+async function load3d(){
+  if(!BL||/[?&]2d\b/.test(location.search))return;
+  const js=u=>new Promise((ok,no)=>{const s=document.createElement("script");s.src=u;s.onload=ok;s.onerror=no;document.head.append(s);});
+  const back=()=>{$("#bl3").hidden=true;if(blNow&&!blNow[3])blShow(...blNow);else if(blDance)dance();else if(!blOff)rest();};
+  try{
+    const t=document.createElement("canvas");if(!(t.getContext("webgl2")||t.getContext("webgl")))return;
+    const poses=fetch("blurbo3d.json",{cache:"no-store"}).then(r=>r.ok?r.json():{}).catch(()=>({}));
+    await js("vendor/three-r160.min.js");await js("blurbo3d.js");
+    await B3.init($("#bl3"),BL,await poses,reduce,back);
+    if(blNow)blShow(...blNow);
+  }catch(e){console.warn("Blurbo stays 2D",e);$("#bl3").hidden=true;}
+}
+function pickE(key){const n=in3d()?B3.emotes(key):[];return n.length&&Math.random()<.4?pickV(n,key):pickV(BL.emotes[key],key);}
+function pickD(){const n=in3d()?B3.dances():[];const d=n.length&&Math.random()<.3?pickV(n,"dance"):pickV(BL.dances,"dance");if(in3d()&&d)B3.preload(d.steps);return d;}
+function blShow(svg,motion,calm,pose,ms){
+  if(in3d()){   // 3D: the canvas plays the pose; only the scribbled cheat lines stay as drawings
+    const t=document.createElementNS("http://www.w3.org/2000/svg","g");t.innerHTML=svg||"";
+    const w=[...t.querySelectorAll(".w1,.w2,.w3")];w.forEach(x=>x.remove());
+    $("#blfig").innerHTML=w.map(x=>x.outerHTML).join("");wLines();$("#blmv").setAttribute("class","m-none");blNow=[svg,motion,calm,pose,ms];
+    B3.show(pose?{pose,motion}:{svg:w.length?t.innerHTML:svg,motion},calm,ms);return;
+  }
+  blNow=[svg,motion,calm,pose,ms];
   $("#blfig").innerHTML=svg||"";
   wLines();
   const ok=BL&&BL.motions&&BL.motions.includes(motion);
@@ -436,9 +461,9 @@ function emote(key,hold){
   if(!BL||!BL.emotes||blOff)return;
   if(blClip){if(!blSoft)return;clearTimeout(blClip);blClip=0;blSoft=false;}
   stopDance();clearTimeout(blT);
-  const v=pickV(BL.emotes[key],key)||pickV(BL.emotes.idle,"idle");
+  const v=pickE(key)||pickV(BL.emotes.idle,"idle");
   if(!v)return;
-  blShow(v.svg,v.motion,CALM.has(key));
+  blShow(v.svg,v.motion,CALM.has(key),v.pose);
   if(hold)blT=setTimeout(rest,hold);
 }
 function rest(){
@@ -453,12 +478,12 @@ function dance(loops){
   if(!BL||!BL.dances||!BL.dances.length||blOff)return;
   if(blClip){if(!blSoft)return;clearTimeout(blClip);blClip=0;blSoft=false;}
   stopDance();clearTimeout(blT);
-  let d=pickV(BL.dances,"dance"),i=0;
+  let d=pickD(),i=0;
   const step=()=>{
     if(!d||!d.steps||!d.steps.length)return;
-    const f=d.steps[i%d.steps.length];blShow(f.svg,f.motion);i++;
+    const f=d.steps[i%d.steps.length];blShow(f.svg,f.motion,false,f.pose,f.ms);i++;
     if(loops&&i>=d.steps.length*loops){blDance=0;rest();return;}
-    if(i>=d.steps.length*3){i=0;d=pickV(BL.dances,"dance");}
+    if(i>=d.steps.length*3){i=0;d=pickD();}
     blDance=setTimeout(step,Math.max(200,f.ms||500));
   };
   step();
@@ -466,10 +491,11 @@ function dance(loops){
 function playClip(c,done,soft){
   clearTimeout(blClip);blClip=0;blSoft=!!soft;stopDance();clearTimeout(blT);
   if(!c||!c.steps||!c.steps.length){done&&done();return;}
+  if(in3d())B3.preload(c.steps);
   let i=0;
   const step=()=>{
     if(i>=c.steps.length){blClip=0;blSoft=false;done&&done();return;}
-    const f=c.steps[i++];blShow(f.svg,f.motion);
+    const f=c.steps[i++];blShow(f.svg,f.motion,false,f.pose,f.ms);
     blClip=setTimeout(step,Math.max(150,f.ms||400));
   };
   step();
@@ -481,7 +507,7 @@ function setBl(off,anim){
     stopDance();clearTimeout(blT);
     const fall=anim&&!reduce&&BL&&BL.falls&&BL.falls.length?pickV(BL.falls,"fall"):null;
     if(fall)playClip(fall,()=>{if(blOff)sg.classList.add("off");});
-    else if(anim&&!reduce){clearTimeout(blClip);blClip=0;$("#blmv").setAttribute("class","m-gone");setTimeout(()=>{if(blOff)sg.classList.add("off");},650);}
+    else if(anim&&!reduce){clearTimeout(blClip);blClip=0;$("#blmv").setAttribute("class","m-gone");if(in3d())$("#bl3").classList.add("m-gone");setTimeout(()=>{$("#bl3").classList.remove("m-gone");if(blOff)sg.classList.add("off");},650);}
     else{clearTimeout(blClip);blClip=0;sg.classList.add("off");}
   }else{
     sg.classList.remove("off");
@@ -705,7 +731,7 @@ async function start(d){
     $("#pg").textContent="";$("#play").hidden=true;return;
   }
   pickStart();save();render();
-  await loadBl();if(BL)setBl(blOff,false);rest();poke();
+  await loadBl();if(BL)setBl(blOff,false);rest();poke();load3d();
   tick();setInterval(tick,1000);
 }
 window.claude?.hot?.snapshot?.(()=>({S,cur,lastDay,blOff,GS}));

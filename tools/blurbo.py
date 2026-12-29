@@ -191,7 +191,7 @@ def smoke(png):
     skip = {c['id'] for key in ('falls', 'rises') for c in b.get(key, [])}
     with sync_playwright() as p:
         br = p.chromium.launch(); pg = br.new_page(viewport={'width': 420, 'height': 400}, device_scale_factor=2)
-        pg.goto('http://127.0.0.1:%d/index.html' % port); pg.wait_for_function('document.querySelector("#bldefs").children.length>0')
+        pg.goto('http://127.0.0.1:%d/index.html?2d' % port); pg.wait_for_function('document.querySelector("#bldefs").children.length>0')
         pg.evaluate('(()=>{const s=document.querySelector("#stage");if(s){s.hidden=false;s.classList.remove("off")}document.querySelector("#bl").style.display="block"})()')
         for n, svg, m in figures(b):
             pg.evaluate('([s,m])=>{document.querySelector("#blfig").innerHTML=s;document.querySelector("#blmv").setAttribute("class","m-none")}', [svg, m])
