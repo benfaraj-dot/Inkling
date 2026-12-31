@@ -547,6 +547,48 @@
      "ring": [62, 236, 4.6888, -1.6]
     }
    ]
+  },
+  "sit-back-sip": {
+   "name": "Sit back and sip",
+   "added": "2026-12-31",
+   "motion": "none",
+   "hips": [0, -52, -6],
+   "feet": [
+    [-18, 0, 52],
+    [18, 0, 58]
+   ],
+   "torso": [-0.16, 0.26, 0.04],
+   "head": [-0.06, 0.12, 0.08],
+   "L": {
+    "to": [-54, -28, -24],
+    "via": [-64, 26, -18],
+    "hand": "open",
+    "aim": [0, -1, 0]
+   },
+   "R": {
+    "to": [44, 82, 46],
+    "via": [64, 36, 36],
+    "hand": "fist"
+   },
+   "face": "<use href=\"#ey\"></use><circle cx=\"77\" cy=\"127\" r=\"5.8\" fill=\"#141310\"></circle><circle cx=\"107\" cy=\"127\" r=\"5.8\" fill=\"#141310\"></circle><circle cx=\"78.6\" cy=\"124.8\" r=\"1.7\" fill=\"#fefdf9\"></circle><circle cx=\"108.6\" cy=\"124.8\" r=\"1.7\" fill=\"#fefdf9\"></circle><path d=\"M72 121 C80 118 90 117.5 98 119.5 L98 104 L72 104 Z M102 119.5 C110 117.5 120 118 128 121 L128 104 L102 104 Z\" fill=\"#141310\"></path><path d=\"M73 114 C80 112 90 112 97 114.5 M103 114.5 C110 112 120 112 127 114\" fill=\"none\" stroke=\"#fefdf9\" stroke-width=\"2\" stroke-linecap=\"round\" opacity=\".55\"></path><path d=\"M74 103 C80 101 90 101 96 103 M104 98 C110 91 120 91 127 96\" fill=\"none\" stroke=\"#fefdf9\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><path d=\"M80 163 C86 168 92 168 97 164\" fill=\"none\" stroke=\"#fefdf9\" stroke-width=\"3.8\" stroke-linecap=\"round\"></path><path d=\"M77 160 C75.6 162 75.8 164.4 77.4 166\" fill=\"none\" stroke=\"#3d4f8a\" stroke-width=\"1.6\" stroke-linecap=\"round\"></path><ellipse cx=\"70\" cy=\"150\" rx=\"7\" ry=\"4\" fill=\"#c3311f\" opacity=\".4\"></ellipse>",
+   "cam": [0.42, 0.12, 760],
+   "extras": [
+    {
+     "svg": "<use href=\"#p-mug\"></use>",
+     "box": [-13, -37, 34, 53],
+     "at": [40, 121, 50],
+     "rot": [0, 0, 0],
+     "s": 1.15,
+     "thick": 6
+    },
+    {
+     "svg": "<use href=\"#sp\" fill=\"#e0a526\"></use>",
+     "box": [-10, -10, 20, 20],
+     "at": [-70, 180, 10],
+     "s": 1.1,
+     "thick": 3
+    }
+   ]
   }
  },
  "emotes": {
@@ -571,6 +613,9 @@
    "screen-grab",
    "puddle-peek",
    "glass-press"
+  ],
+  "cheat": [
+   "sit-back-sip"
   ]
  },
  "dances": [
