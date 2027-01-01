@@ -589,6 +589,35 @@
      "thick": 3
     }
    ]
+  },
+  "far-wave": {
+   "name": "Far away wave",
+   "added": "2027-01-01",
+   "motion": "none",
+   "body": {
+    "x": 40,
+    "z": -520,
+    "ry": -2.6
+   },
+   "torso": [0.1, 0, 0],
+   "head": [0, 2.4, 0],
+   "feet": [
+    [-12.5, 0, 0],
+    [20, 40, -30]
+   ],
+   "L": {
+    "to": [-60, 40, -30],
+    "via": [-54, 50, -10],
+    "hand": "fist"
+   },
+   "R": {
+    "to": [50, 150, 20],
+    "via": [62, 100, 10],
+    "hand": "open",
+    "aim": [0.2, 1, 0.3]
+   },
+   "face": "<use href=\"#ey\"></use><circle cx=\"80\" cy=\"123\" r=\"6\" fill=\"#141310\"></circle><circle cx=\"82\" cy=\"120.5\" r=\"1.9\" fill=\"#fefdf9\"></circle><circle cx=\"110\" cy=\"123\" r=\"6\" fill=\"#141310\"></circle><circle cx=\"112\" cy=\"120.5\" r=\"1.9\" fill=\"#fefdf9\"></circle><path d=\"M72 104 C78 98 90 98 95 103 M105 103 C110 98 122 98 128 104\" fill=\"none\" stroke=\"#fefdf9\" stroke-width=\"3.6\" stroke-linecap=\"round\"></path><use href=\"#gb\"></use>",
+   "cam": [0, 0.1, 800]
   }
  },
  "emotes": {
@@ -612,7 +641,8 @@
   "escape": [
    "screen-grab",
    "puddle-peek",
-   "glass-press"
+   "glass-press",
+   "far-wave"
   ],
   "cheat": [
    "sit-back-sip"
@@ -713,6 +743,37 @@
     {
      "pose": "ta-da",
      "ms": 900
+    }
+   ]
+  },
+  {
+   "id": "far-and-back",
+   "name": "Far and back",
+   "added": "2027-01-01",
+   "steps": [
+    {
+     "pose": "groove-left",
+     "ms": 650
+    },
+    {
+     "pose": "groove-right",
+     "ms": 650
+    },
+    {
+     "pose": "far-wave",
+     "ms": 1700
+    },
+    {
+     "pose": "far-wave",
+     "ms": 700
+    },
+    {
+     "pose": "ink-kick",
+     "ms": 900
+    },
+    {
+     "pose": "ta-da",
+     "ms": 1000
     }
    ]
   }
