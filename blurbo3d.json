@@ -618,6 +618,41 @@
    },
    "face": "<use href=\"#ey\"></use><circle cx=\"80\" cy=\"123\" r=\"6\" fill=\"#141310\"></circle><circle cx=\"82\" cy=\"120.5\" r=\"1.9\" fill=\"#fefdf9\"></circle><circle cx=\"110\" cy=\"123\" r=\"6\" fill=\"#141310\"></circle><circle cx=\"112\" cy=\"120.5\" r=\"1.9\" fill=\"#fefdf9\"></circle><path d=\"M72 104 C78 98 90 98 95 103 M105 103 C110 98 122 98 128 104\" fill=\"none\" stroke=\"#fefdf9\" stroke-width=\"3.6\" stroke-linecap=\"round\"></path><use href=\"#gb\"></use>",
    "cam": [0, 0.1, 800]
+  },
+  "lean-in-whisper": {
+   "name": "Lean in to whisper",
+   "added": "2027-01-02",
+   "motion": "none",
+   "hips": [0, -6, -8],
+   "torso": [0.44, 0.2, -0.05],
+   "head": [-0.26, 0.22, -0.1],
+   "feet": [
+    [-14, 0, -4],
+    [16, 0, -10]
+   ],
+   "L": {
+    "to": [-20, 120, 62],
+    "via": [-64, 76, 44],
+    "hand": "open",
+    "aim": [-0.2, 0.95, 0.1]
+   },
+   "R": {
+    "to": [52, 98, 30],
+    "via": [66, 52, 14],
+    "hand": "fist"
+   },
+   "face": "<use href=\"#ey\"></use><circle cx=\"78\" cy=\"124\" r=\"6\" fill=\"#141310\"></circle><circle cx=\"108\" cy=\"124\" r=\"6\" fill=\"#141310\"></circle><circle cx=\"76.4\" cy=\"121.8\" r=\"1.7\" fill=\"#fefdf9\"></circle><circle cx=\"106.4\" cy=\"121.8\" r=\"1.7\" fill=\"#fefdf9\"></circle><path d=\"M73 120 A12 16 0 0 1 97 120 Z M103 120 A12 16 0 0 1 127 120 Z\" fill=\"#141310\"></path><path d=\"M74 103 C80 98 90 98 96 103 M104 99 C110 91 120 91 127 97\" fill=\"none\" stroke=\"#fefdf9\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><path d=\"M80 162 C86 170 96 171 102 163 C94 165 86 165 80 162 Z\" fill=\"#fefdf9\"></path><rect x=\"92\" y=\"164.5\" width=\"5.5\" height=\"5.5\" rx=\"1.2\" fill=\"#e0a526\"></rect><ellipse cx=\"70\" cy=\"148\" rx=\"7\" ry=\"4\" fill=\"#c3311f\" opacity=\".45\"></ellipse>",
+   "cam": [0.45, 0.06, 540],
+   "extras": [
+    {
+     "svg": "<use href=\"#p-flag\"></use>",
+     "box": [-6, -52, 44, 72],
+     "at": [52, 164, 30],
+     "rot": [0, 0, -0.08],
+     "s": 1.0,
+     "thick": 4
+    }
+   ]
   }
  },
  "emotes": {
@@ -646,6 +681,9 @@
   ],
   "cheat": [
    "sit-back-sip"
+  ],
+  "tip": [
+   "lean-in-whisper"
   ]
  },
  "dances": [
